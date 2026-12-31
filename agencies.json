@@ -95,14 +95,7 @@
         "evidence": "Programmatic tool/comparison pages in Category Leader tier; web developers and technical director on team; free tools built on site"
       }
     },
-    "reviews": [
-      {
-        "platform": "Clutch",
-        "rating": 4.9,
-        "count": 7,
-        "url": "https://clutch.co/profile/auq"
-      }
-    ],
+    "reviews": [],
     "reddit": {
       "checked": "November 2026",
       "threads": [
@@ -115,7 +108,8 @@
           "authenticity": "likely-self-promo"
         }
       ]
-    }
+    },
+    "hideReviews": true
   },
   {
     "name": "AEO Engine",

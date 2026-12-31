@@ -240,9 +240,12 @@ def build_profile(a):
         pricing += f"<p>{esc(name)} does not publish pricing. Expect a scoped proposal after an intro call.</p>"
     pricing += '<p class="caption" style="margin-top:10px;">Prices in other currencies are converted at approximate rates. Confirm current pricing and scope with the agency before signing.</p>'
 
-    # Reviews
+    # Reviews. "hideReviews" leaves the section out (AUQ's own Clutch reviews
+    # are not shown); otherwise an agency without reviews gets the note below.
     reviews = a.get("reviews") or []
-    if reviews:
+    if a.get("hideReviews"):
+        rhtml = ""
+    elif reviews:
         rhtml = ""
         for r in reviews:
             count = f" · {r['count']} reviews" if r.get("count") else ""
@@ -261,6 +264,11 @@ def build_profile(a):
             f"<p>No independent review profile was verified for {esc(name)} as of {LAST_CHECKED}.</p>"
             '<p style="margin-top:8px;">Absence of reviews is common for young GEO specialists. Weigh named clients and published case studies instead, and ask for references on a call.</p>'
         )
+
+    reviews_section = (
+        '<section>\n        <span class="mono-label">Reviews</span>\n        <h2>Independent reviews</h2>\n        '
+        + rhtml + "\n      </section>"
+    ) if rhtml else ""
 
     # Reddit signal
     AUTH_LABELS = {
@@ -503,11 +511,7 @@ def build_profile(a):
         <h2>What {esc(name)} costs</h2>
         {pricing}
       </section>
-      <section>
-        <span class="mono-label">Reviews</span>
-        <h2>Independent reviews</h2>
-        {rhtml}
-      </section>
+      {reviews_section}
       {reddit_section}
       {clients_html}
     </div>
@@ -641,7 +645,7 @@ def main():
 
     # data.js for the directory page (adds slug for profile links).
     # Profile-only fields stay out of it to keep the directory payload small.
-    PROFILE_ONLY = {"caseStudies", "strengths", "weaknesses", "scores", "reddit"}
+    PROFILE_ONLY = {"caseStudies", "strengths", "weaknesses", "scores", "reddit", "hideReviews"}
     for a in agencies:
         a["slug"] = slugify(a["name"])
     slim = [{k: v for k, v in a.items() if k not in PROFILE_ONLY} for a in agencies]
